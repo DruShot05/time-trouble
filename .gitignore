@@ -1,0 +1,10 @@
+.DS_Store
+__MACOSX/
+.claude/
+*.pyc
+__pycache__/
+
+# Keep complete raw and intermediate data in the Canvas ZIP, not GitHub.
+data/*.csv
+pipeline/intermediate/*
+!pipeline/intermediate/.gitkeep

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add("js");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Trouble: What 50,000 Chess Games Say About the Clock</title>
+<meta name="description" content="A chess data story in three acts about what happens to a player's rating once the clock turns against them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23256ABF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="topnav-brand">Time Trouble</span>
+    <ul class="topnav-links">
+      <li><a href="#hook">Hook</a></li>
+      <li><a href="#skill">Skill</a></li>
+      <li><a href="#viz1">Clock</a></li>
+      <li><a href="#viz2">Board</a></li>
+      <li><a href="#openings">Openings</a></li>
+      <li><a href="#severity">Severity</a></li>
+      <li><a href="#message">Endgame</a></li>
+      <li><a href="#train">Train</a></li>
+      <li><a href="#methods">Fine print</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 1. Hero -->
+  <section id="hero" class="section hero finding reveal">
+    <h1>Time Trouble</h1>
+    <p class="subtitle" id="hero-subtitle" aria-live="polite">Loading...</p>
+    <p class="byline">Gabriel Timoteo, David Ha, Jesh Sherpa &middot; CS1710</p>
+    <p class="hero-note"><span class="glyph-pawn" aria-hidden="true">&#9823;</span> Scroll to begin. No chess experience required: we explain every term the moment it shows up, starting now. A <span class="term" title="A number estimating chess skill. Ours run from about 800 (still mixing up rooks and bishops) to 1800 (a dangerous club player).">rating</span> is chess's report card, and <span class="term" title="Chess slang for having very little time left on your clock while your position still needs real thought.">time trouble</span> is what happens when your clock, not your opponent, becomes the thing you're losing to.</p>
+  </section>
+
+  <!-- Chapter I -->
+  <div class="chapter-block finding-compact reveal">
+    <div class="chapter-divider">
+      <span class="chapter-kicker">Chapter One &middot; The Opening</span>
+      <span class="chapter-rule" aria-hidden="true"></span>
+    </div>
+    <p class="chapter-blurb">Every chess game starts with the opening: both sides develop their pieces, the position still looks balanced, and nobody's in trouble yet. Same idea here: let's set the board before we knock it over.</p>
+  </div>
+
+  <!-- 2. Hook -->
+  <section id="hook" class="section finding reveal">
+    <h2>Plot twist: your rating is not as safe as you think</h2>
+    <p class="section-intro">Here's the setup. Every player in our data has a rating from roughly 800 to 1800. Higher should mean fewer mistakes: that's the whole point of a rating. So what happens when we take a strong player and let their clock run almost all the way down, then compare them to a weak player who still has plenty of time to think?</p>
+    <div id="hook-chart" class="chart chart-static" role="img" aria-label="Bar chart comparing blunder rates: a high-rated player low on time versus a low-rated player with time to spare."></div>
+    <p class="takeaway" id="hook-text" aria-live="polite">Loading...</p>
+    <p class="section-stinger">If that landed harder than you expected, good. That's the mystery this whole story is about to crack open.</p>
+  </section>
+
+  <!-- 3. Skill reduces errors -->
+  <section id="skill" class="section finding reveal">
+    <h2>First, let's confirm the obvious thing</h2>
+    <p class="section-intro">Before we go breaking any illusions, let's check that ratings mean <em>something</em>. If a rating is really a report card for chess skill, better players should simply blunder (chess slang for a move that loses a big chunk of your position in one go) less often, full stop.</p>
+    <div id="skill-chart" class="chart chart-static" role="img" aria-label="Line chart of blunder rate by rating band, showing blunder rate falling as rating rises."></div>
+    <p class="takeaway" id="skill-text" aria-live="polite">Loading...</p>
+    <p class="section-stinger">Good: the report card checks out. Rating earns its keep&hellip; right up until the clock starts talking. Let's go watch that argument in slow motion.</p>
+  </section>
+
+  <!-- Chapter II -->
+  <div class="chapter-block finding-compact reveal">
+    <div class="chapter-divider">
+      <span class="chapter-kicker">Chapter Two &middot; The Middlegame</span>
+      <span class="chapter-rule" aria-hidden="true"></span>
+    </div>
+    <p class="chapter-blurb">The middlegame is where the memorized opening theory runs out and players are on their own: just them, the position, and however much time they've got left to calculate. Four investigations follow, and they all share one suspect: the clock.</p>
+  </div>
+
+  <!-- 4a. Clock chart -->
+  <section id="viz1" class="section finding reveal">
+    <h2>The great equalizer isn't skill. It's the clock.</h2>
+    <p class="takeaway" id="clock-lead" aria-live="polite">Loading...</p>
+    <p class="section-intro">Every line below is one rating band. Watch what happens to each one as the clock empties out, from "plenty of time" on the left to "about to flag" on the right. (In chess, when your clock hits zero, your <span class="term" title="Older chess clocks had a small flag that physically dropped when time ran out: the origin of the idiom for running out of time.">flag falls</span>: you lose on time, regardless of the position.)</p>
+    <p class="caption">Click a band to drop it from the comparison, hit a preset below for an instant before/after, or drag across the axis yourself. The board heatmap further down reacts to whatever window you pick.</p>
+
+    <div class="controls-row" id="band-chips" aria-label="Rating band filter"></div>
+
+    <div class="controls-row">
+      <span class="control-label">Severity:</span>
+      <div class="toggle-group" id="severity-toggle">
+        <button class="toggle-btn active" data-value="blunder">Blunders (&ge;100<span class="term" title="Centipawn: a chess engine's unit for how much a move hurts your position. 100 centipawns is roughly worth one pawn.">cp</span>)</button>
+        <button class="toggle-btn" data-value="severe">Disasters (&ge;300cp)</button>
+      </div>
+      <button class="reset-btn" id="reset-btn">Reset</button>
+    </div>
+    <div class="controls-row">
+      <span class="control-label">Quick jump:</span>
+      <button class="preset-btn" id="preset-relaxed" type="button">&#128524; Relaxed (full clock)</button>
+      <button class="preset-btn danger" id="preset-trouble" type="button">&#128560; Time trouble (last 10%)</button>
+    </div>
+
+    <div class="chart-wrap">
+      <div id="clock-chart" class="chart" role="img" aria-label="Line chart of error rate versus percentage of clock remaining, one line per rating band, with a draggable brush."></div>
+      <div class="n-readout" id="clock-n-readout" aria-live="polite"></div>
+      <div class="brush-readout" id="brush-readout" aria-live="polite">Clock window: all moves</div>
+    </div>
+    <p class="takeaway" id="clock-text" aria-live="polite">Loading...</p>
+  </section>
+
+  <!-- 4b. First-error chart -->
+  <section id="viz1b" class="section finding reveal">
+    <h3 class="subchart-title">Stronger players only stall the inevitable</h3>
+    <p class="section-intro">Zoom out from single moves to whole games. Take every game where someone made at least one real disaster (&ge;300cp), and ask: on what move did their <em>first</em> one land? Each line is one band's answer, as a share of that band's disaster-prone games. A curve further right means that band survives more moves before things go wrong. Dashed ticks mark each band's median move.</p>
+    <p class="caption">Still reflects whichever bands you picked above.</p>
+
+    <div class="chart-wrap">
+      <div id="first-error-chart" class="chart" role="img" aria-label="Line chart of the move number of each rating band's first severe error, as a share of games with at least one."></div>
+      <div class="n-readout" id="first-error-n-readout" aria-live="polite"></div>
+    </div>
+    <p class="brush-readout" id="first-error-brush-readout" aria-live="polite">Brush the clock chart above to see what share of these first disasters happened while that low on the clock.</p>
+  </section>
+
+  <!-- 5a. Guess the hotspot -->
+  <section id="viz2" class="section finding reveal">
+    <h2>Which squares see the most crime scenes?</h2>
+    <p class="section-intro">The chess board itself is the chart here: no translating an abstract axis back into "where on the board," because the board <em>is</em> the axis. Before we show you the real answer, want to guess?</p>
+
+    <div class="guess-game-panel" id="guess-game-panel">
+      <p class="guess-game-title">&#127919; Guess the hotspot</p>
+      <p class="guess-game-body">Click the square below where you think blunders cluster most. We'll tell you how close you got, chess-king-move style (one square per click in any direction, diagonals included).</p>
+      <div id="guess-board-wrap"></div>
+      <p class="guess-game-result" id="guess-game-result" aria-live="polite" hidden></p>
+    </div>
+  </section>
+
+  <!-- 5b. Board heatmap -->
+  <section id="viz2b" class="section finding reveal">
+    <p class="caption">Layer, phase, and small-multiples controls work on the real heatmap any time. Guessing above is optional and never blocks exploring the data.</p>
+
+    <div class="controls-row">
+      <span class="control-label">Layer:</span>
+      <div class="toggle-group" id="layer-toggle">
+        <button class="toggle-btn" data-value="captures">Captures</button>
+        <button class="toggle-btn active" data-value="blunders">Blunders</button>
+        <button class="toggle-btn" data-value="severe">Disasters</button>
+      </div>
+    </div>
+    <div class="controls-row">
+      <span class="control-label">Phase:</span>
+      <div class="toggle-group" id="phase-toggle">
+        <button class="toggle-btn active" data-value="all">All</button>
+        <button class="toggle-btn" data-value="opening">Opening</button>
+        <button class="toggle-btn" data-value="middlegame">Middlegame</button>
+        <button class="toggle-btn" data-value="endgame">Endgame</button>
+      </div>
+    </div>
+    <div class="controls-row">
+      <label class="checkbox-label"><input type="checkbox" id="small-multiples-toggle"> Small multiples (compare selected bands side by side)</label>
+    </div>
+
+    <div class="chart-wrap">
+      <div id="board-heatmap" class="chart" role="img" aria-label="Chess board heatmap, shading each square by its share of the selected event type."></div>
+      <div class="n-readout" id="board-n-readout" aria-live="polite"></div>
+    </div>
+
+    <div class="board-side-info">
+      <div id="top-squares"><h4>Top 3 squares</h4><ol id="top-squares-list"></ol></div>
+      <div id="board-legend"><h4>Legend</h4><div id="legend-scale"></div></div>
+    </div>
+
+    <p class="takeaway" id="board-text" aria-live="polite">Loading...</p>
+    <p class="section-stinger">Reading mistakes by square instead of move number matches how players actually remember a game: nobody recalls "move 23," everybody remembers "that knight on f5."</p>
+  </section>
+
+  <!-- 6. Openings: popularity vs. performance -->
+  <section id="openings" class="section finding reveal">
+    <h2>Which openings are secretly overrated?</h2>
+    <p class="section-intro">Every opening move order has a reputation. Some of those reputations are earned. Each point below is one opening (&ge;200 games in our sample), plotted by how often club players actually reach for it against how well it scores for White once they do.</p>
+    <p class="caption">Switch rating bands below, hover a point for its trend across every band, or click a point to crown it as your pick. The panel underneath updates with the receipts.</p>
+
+    <div class="controls-row">
+      <span class="control-label">Rating band:</span>
+      <select id="openings-band-select" class="select-control">
+        <option value="all">All bands (combined)</option>
+        <option value="800-999">800-999</option>
+        <option value="1000-1199">1000-1199</option>
+        <option value="1200-1399">1200-1399</option>
+        <option value="1400-1599">1400-1599</option>
+        <option value="1600-1799">1600-1799</option>
+      </select>
+    </div>
+
+    <div class="chart-wrap">
+      <div id="openings-chart" class="chart" role="img" aria-label="Scatter plot of opening popularity versus White's win rate with it, one point per opening."></div>
+      <div class="n-readout" id="openings-n-readout" aria-live="polite"></div>
+    </div>
+    <div class="crown-panel empty" id="crown-panel">Click any point above to crown it. Your pick's stats will show up right here.</div>
+    <p class="takeaway" id="openings-text" aria-live="polite">Loading...</p>
+    <p class="caption">Why plot these together: popularity and performance are usually reported separately, so an opening can be quietly over- or under-performing its reputation for years without anyone noticing.</p>
+  </section>
+
+  <!-- 7a. Severity prediction -->
+  <section id="severity" class="section finding reveal">
+    <h2>Do stronger players blunder less, or blunder less badly?</h2>
+    <p class="section-intro">Two different stories could both be true. Maybe stronger players simply make fewer mistakes of every size. Or maybe they still slip up just as often, only their slips are smaller. Before the chart answers, what's your guess?</p>
+
+    <div class="predict-row" role="group" aria-label="Make a prediction before seeing the chart">
+      <button class="predict-btn" id="predict-less" type="button">They blunder less, period</button>
+      <button class="predict-btn" id="predict-less-badly" type="button">They blunder less <em>badly</em></button>
+    </div>
+    <p class="predict-verdict" id="predict-verdict" aria-live="polite" hidden></p>
+  </section>
+
+  <!-- 7b. Severity mix chart -->
+  <section id="severityb" class="section finding reveal">
+    <p class="caption">Each bar is 100% of moves in that rating band, split by how costly the move was, from a clean move to a game-losing disaster. Toggle to the errors-only view, or click a legend swatch to trace one severity tier across every band and phase.</p>
+
+    <div class="controls-row">
+      <span class="control-label">Basis:</span>
+      <div class="toggle-group" id="severity-basis-toggle">
+        <button class="toggle-btn active" data-value="all">Share of all moves</button>
+        <button class="toggle-btn" data-value="errors">Share of errors only</button>
+      </div>
+    </div>
+    <div class="controls-row" id="severity-legend" aria-label="Severity tier legend"></div>
+
+    <div class="chart-wrap">
+      <div id="severity-chart" class="chart" role="img" aria-label="Stacked bar chart of move severity mix by rating band."></div>
+      <div class="n-readout" id="severity-n-readout" aria-live="polite"></div>
+    </div>
+    <p class="takeaway" id="severity-text" aria-live="polite">Loading...</p>
+  </section>
+
+  <!-- 7c. Severity by phase -->
+  <section id="severityc" class="section finding reveal">
+    <h3 class="subchart-title">Same severity tiers, split by game phase</h3>
+    <p class="caption">Same basis toggle as above still applies here.</p>
+    <div class="chart-wrap">
+      <div id="severity-phase-charts" class="small-multiples-row" role="img" aria-label="Small multiple stacked bar charts of severity mix by rating band, one per game phase."></div>
+    </div>
+    <p class="caption">The phase mini-charts group the 100&ndash;199 and 200&ndash;299 centipawn tiers into one 100&ndash;299 band: coarser than the main chart, but enough to see how the error mix shifts from opening to endgame.</p>
+  </section>
+
+  <!-- Chapter III -->
+  <div class="chapter-block finding-compact reveal">
+    <div class="chapter-divider">
+      <span class="chapter-kicker">Chapter Three &middot; The Endgame</span>
+      <span class="chapter-rule" aria-hidden="true"></span>
+    </div>
+    <p class="chapter-blurb">In a real chess endgame, small advantages are everything, and they're brutally easy to let slip. Here's where this story's advantage slips, too.</p>
+  </div>
+
+  <!-- 8. Main message -->
+  <section id="message" class="section finding finding-climax reveal message-section">
+    <h2>Here's the moment your advantage disappears</h2>
+    <blockquote class="pull-quote">Rating helps &mdash; right up until the clock gets involved. Squeeze the time pressure hard enough, and a strong player's hard-earned edge quietly resigns.</blockquote>
+
+    <p class="section-intro">Each line connects one band's blunder rate with &gt;50% of the clock left to its rate once the clock drops to the threshold you set below, measured against a dashed reference at the weakest band's baseline. Drag the slider to tighten the squeeze and watch who crosses the line, and who doesn't.</p>
+    <div class="controls-row">
+      <span class="control-label">Time-pressure threshold:</span>
+      <input type="range" id="slope-threshold" class="slider-control" min="10" max="30" step="10" value="10">
+      <span id="slope-threshold-label" class="control-label" aria-live="polite">&le;10% of clock left</span>
+    </div>
+
+    <div class="chart-legend" id="slope-legend" aria-label="Rating band key"></div>
+    <div class="chart-wrap">
+      <div id="slope-chart" class="chart chart-static" role="img" aria-label="Slope chart connecting each rating band's blunder rate with plenty of clock left to its rate under the chosen time-pressure threshold."></div>
+      <div class="n-readout" id="slope-n-readout" aria-live="polite"></div>
+    </div>
+    <p class="takeaway" id="slope-text" aria-live="polite">Loading...</p>
+  </section>
+
+  <!-- 9. Train the clock -->
+  <section id="train" class="section finding reveal">
+    <h2>Train the clock, not only the board</h2>
+    <p class="section-intro">So the twist is real. Now what? Three things worth actually changing about how you practice, each backed by a number from the charts above.</p>
+    <ol class="recommendations" id="recommendations">
+      <li><strong>Preserve a clock buffer.</strong> <span id="rec-1" aria-live="polite">Loading...</span></li>
+      <li><strong>Review errors by clock share.</strong> <span id="rec-2" aria-live="polite">Loading...</span></li>
+      <li><strong>Practice under realistic limits.</strong> <span id="rec-3" aria-live="polite">Loading...</span></li>
+    </ol>
+  </section>
+
+  <!-- 10. Methods -->
+  <section id="methods" class="section finding finding-compact reveal methods-section">
+    <h2>The fine print (we promise it's short)</h2>
+    <p class="section-intro">Every good story should own up to what it isn't claiming. Here's ours:</p>
+    <p id="methods-text" aria-live="polite">Loading...</p>
+    <ul>
+      <li>Results describe an association between rating, clock share, and error rate. They are not causal claims about why players blunder.</li>
+      <li>The dataset has no persistent player IDs or rating histories, so we can't tell whether a player was tilting within a session or whether their rating was plateauing over a longer stretch of time.</li>
+      <li>Full pipeline documentation: <a href="https://github.com/DruShot05/time-trouble/blob/main/pipeline/README.md">pipeline/README.md</a>.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Gabriel Timoteo &middot; David Ha &middot; Jesh Sherpa</p>
+  <p>Data: Lichess open database &middot; CS1710, Harvard</p>
+  <p class="footer-sign-off">Thanks for reading all the way to the endgame. <span class="glyph-pawn" aria-hidden="true">&#9823;</span></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+<script src="js/storyCharts.js"></script>
+<script src="js/clockChart.js"></script>
+<script src="js/firstErrorChart.js"></script>
+<script src="js/boardHeatmap.js"></script>
+<script src="js/guessGame.js"></script>
+<script src="js/openingsChart.js"></script>
+<script src="js/severityChart.js"></script>
+<script src="js/slopeChart.js"></script>
+<script src="js/main.js"></script>
+<script src="js/scrollReveal.js"></script>
+</body>
+</html>

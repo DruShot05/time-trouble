@@ -1,0 +1,32 @@
+{
+  "total_games": 49959,
+  "total_evaluated_moves": 3124204,
+  "moves_per_band": {
+    "800-999": 253716,
+    "1000-1199": 511147,
+    "1200-1399": 706962,
+    "1400-1599": 865431,
+    "1600-1799": 786948
+  },
+  "date_range": {
+    "start": "2026.08.01",
+    "end": "2026.08.01"
+  },
+  "definitions": {
+    "rating_bands": [
+      "800-999",
+      "1000-1199",
+      "1200-1399",
+      "1400-1599",
+      "1600-1799"
+    ],
+    "blunder_cp_loss": 100,
+    "severe_cp_loss": 300,
+    "clock_share": "remaining seconds after the move / starting base seconds (TimeControl base)",
+    "clock_group_le": 0.1,
+    "clock_group_gt": 0.5,
+    "phase_opening_max_move": 12,
+    "phase_middlegame_max_move": 35,
+    "note": "Only evaluated moves by movers rated 800-1799 are counted toward any rate."
+  }
+}
